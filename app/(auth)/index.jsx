@@ -14,7 +14,6 @@ import {
 } from "react-native";
 
 //Navigation
-import { API_ENDPOINTS, getApiEndpoint } from '@/config/api';
 import { useUser } from '@/context/UserContext';
 import { router } from 'expo-router';
 
@@ -26,7 +25,7 @@ export default function Index() {
   const [show, setShow] = useState(false);
 
   const Login = async () => {
-    const url = getApiEndpoint(API_ENDPOINTS.LOGIN);
+    const url = 'http://127.0.0.1:8000/login';
 
     try {
       // Show loading state if needed

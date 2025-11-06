@@ -13,13 +13,16 @@ const HomeScreen = () => {
       await delay(5000);
       setWord('Hello');
       setColor('#EF5350');
-      await delay(5000);
+      await delay(3000);
       setWord('This');
       setColor('#42A5F5');
-      await delay(5000);
+      await delay(3000);
+      setWord('Is');
+      setColor('#42A5F5');
+      await delay(3000);
       setWord('My');
       setColor('#66BB6A');
-      await delay(5000);
+      await delay(3000);
       setWord('Project')
       setColor('#FFA726');
       await delay(3000);

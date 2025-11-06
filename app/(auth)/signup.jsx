@@ -1,20 +1,19 @@
 // app/(auth)/signup.jsx
 import { useState } from "react";
 import {
-    KeyboardAvoidingView,
-    Platform,
-    Pressable,
-    ScrollView,
-    StatusBar,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 //Navigation 
-import { API_ENDPOINTS, getApiEndpoint } from '@/config/api';
 import { router } from 'expo-router';
 
 export default function SignUpScreen() {
@@ -31,7 +30,7 @@ export default function SignUpScreen() {
   const isDisabled = !firstName || !lastName || !phone || !email || !pwd || !confirmPwd;
 
   const SignUp = async () => {
-    const url = getApiEndpoint(API_ENDPOINTS.SIGNUP);
+    const url = 'http://127.0.0.1:8000/user';
     try {
       console.log('Attempting signup to:', url);
       const response = await fetch(url, {

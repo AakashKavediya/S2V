@@ -1,53 +1,72 @@
-import { useUser } from '@/context/UserContext';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 
 const Profile = () => {
-  const { user } = useUser();
+  const user = {
+    firstname: 'Aakash',
+    lastname: 'Kavediya',
+    email: 'aakashkavediya@gmail.com',
+    phoneno: '9619688218',
+    avatar: 'https://i.pravatar.cc/150?img=47', // random profile photo
+  };
+
   return (
     <View style={styles.container}>
-      {user ? (
-        <View style={styles.card}>
-          <Text style={styles.title}>Profile</Text>
-          <Text style={styles.row}>Name: {user.firstname} {user.lastname}</Text>
-          <Text style={styles.row}>Email: {user.email}</Text>
-          <Text style={styles.row}>Phone: {user.phoneno}</Text>
+      <View style={styles.card}>
+        <Image source={{ uri: user.avatar }} style={styles.avatar} />
+        <Text style={styles.title}>
+          {user.firstname} {user.lastname}
+        </Text>
+        <View style={styles.infoBox}>
+          <Text style={styles.label}>Email</Text>
+          <Text style={styles.value}>{user.email}</Text>
+          <Text style={styles.label}>Phone</Text>
+          <Text style={styles.value}>{user.phoneno}</Text>
         </View>
-      ) : (
-        <Text style={styles.placeholder}>Not logged in</Text>
-      )}
+      </View>
     </View>
-  )
-}
+  );
+};
 
-export default Profile
+export default Profile;
 
 const styles = StyleSheet.create({
-  container:{
-    flex:1,
-    backgroundColor:'#000',
-    alignItems:'center',
-    justifyContent:'center'
+  container: {
+    flex: 1,
+    backgroundColor: '#e40000ff',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  card:{
-    backgroundColor:'#0a0a0a',
-    borderRadius:16,
-    padding:20,
-    borderWidth:1,
-    borderColor:'#1a1a1a',
-    width:'85%'
+  card: {
+    backgroundColor: '#0a0a0a',
+    borderRadius: 20,
+    padding: 24,
+    borderWidth: 1,
+    borderColor: '#1a1a1a',
+    width: '85%',
+    alignItems: 'center',
   },
-  title:{
-    color:'whitesmoke',
-    fontSize:22,
-    fontWeight:'800',
-    marginBottom:12
+  avatar: {
+    width: 90,
+    height: 90,
+    borderRadius: 45,
+    marginBottom: 16,
   },
-  row:{
-    color:'rgba(245,245,245,0.85)',
-    fontSize:16,
-    marginBottom:8
+  title: {
+    color: 'whitesmoke',
+    fontSize: 22,
+    fontWeight: '800',
+    marginBottom: 16,
   },
-  placeholder:{
-    color:'rgba(245,245,245,0.6)'
-  }
-})
+  infoBox: {
+    width: '100%',
+  },
+  label: {
+    color: 'rgba(245,245,245,0.6)',
+    fontSize: 14,
+  },
+  value: {
+    color: 'rgba(245,245,245,0.9)',
+    fontSize: 16,
+    marginBottom: 10,
+  },
+});
